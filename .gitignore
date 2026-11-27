@@ -1,0 +1,14 @@
+# Virtual environment
+venv/
+
+# Secrets
+.env
+
+# Data (large, re-downloadable)
+data/raw/
+data/processed/
+
+# Python / Jupyter clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
