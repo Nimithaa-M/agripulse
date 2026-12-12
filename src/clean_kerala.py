@@ -29,6 +29,12 @@ print("Rows kept (8 commodities):", len(df))
 df["date"] = pd.to_datetime(df["Arrival_Date"], format="%d/%m/%Y", errors="coerce")
 print("Rows with unreadable dates (removed):", df["date"].isna().sum())
 df = df.dropna(subset=["date"])
+df["Market"] = (df["Market"].str.strip()
+                .str.replace(r"\s+", " ", regex=True)
+                .str.replace(r"\s*APMC$", "", regex=True, case=False)
+                .str.strip().str.title())
+df["District"] = df["District"].str.strip().replace(DISTRICT_FIX)
+print("Distinct markets after name cleaning:", df.groupby(["District", "Market"]).ngroups)
 
 for c in PRICE:
     df[c] = pd.to_numeric(df[c], errors="coerce")
