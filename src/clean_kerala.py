@@ -60,9 +60,24 @@ ratio = df["Modal_Price"] / median
 outlier = (ratio > 10) | (ratio < 0.1)
 print("Rows with extreme prices removed (over 10x or under 0.1x the commodity median):", int(outlier.sum()))
 df = df[~outlier]
+# --- Outlier rules ---
+df = df.sort_values(["District", "Market", "Commodity", "Variety", "date"])
+local_med = df.groupby(["District", "Market", "Commodity", "Variety"])["Modal_Price"].transform(
+    lambda s: s.rolling(15, center=True, min_periods=5).median())
+high_local = df["Modal_Price"] / local_med > 3
+print("Too high vs the market's own median for the same variety:", int(high_local.sum()))
+df = df[~high_local]
 
-df["District"] = df["District"].str.strip().replace(DISTRICT_FIX)
-df["Market"] = df["Market"].str.strip().str.replace(r"\s+", " ", regex=True)
+month = df["date"].dt.to_period("M")
+state_med = df.groupby(["Commodity", month])["Modal_Price"].transform("median")
+high_state = df["Modal_Price"] / state_med > 4
+print("Too high vs the Kerala-wide median for that commodity and month:", int(high_state.sum()))
+df = df[~high_state]
+
+print("\nHighest remaining prices:")
+print(df.nlargest(10, "Modal_Price")[["date", "Market", "Commodity", "Variety", "Modal_Price"]].to_string())
+print("\nMax modal price per commodity after cleaning:")
+print(df.groupby("Commodity")["Modal_Price"].max().to_string())
 
 out = df.rename(columns={
     "Commodity": "commodity", "District": "district", "Market": "market",
@@ -82,7 +97,5 @@ print("\nRows per commodity:")
 print(out["commodity"].value_counts().to_string())
 print("\nRows per year:")
 print(out.groupby(out["date"].dt.year).size().to_string())
-print("\nDistricts:")
-print(out["district"].value_counts().to_string())
 print("\nModal price per commodity (Rs per quintal):")
 print(out.groupby("commodity")["modal_price"].describe().round(0).to_string())
