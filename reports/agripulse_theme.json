@@ -1,0 +1,42 @@
+{
+  "name": "AgriPulse",
+  "dataColors": ["#2E7D32", "#F9A825", "#1565C0", "#C62828", "#6A1B9A", "#00897B", "#EF6C00", "#5D4037"],
+  "background": "#FFFFFF",
+  "foreground": "#1B3A1F",
+  "tableAccent": "#2E7D32",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 16, "color": "#1B3A1F" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 12, "color": "#1B3A1F" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 32, "color": "#1B5E20" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [{ "show": true, "color": { "solid": { "color": "#2E7D32" } }, "radius": 8 }],
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#EAF3E6" } }, "transparency": 0 }]
+      }
+    },
+    "textbox": {
+      "*": {
+        "border": [{ "show": false }],
+        "background": [{ "show": false }]
+      }
+    },
+    "shape": {
+      "*": {
+        "border": [{ "show": false }]
+      }
+    },
+    "pageNavigator": {
+      "*": {
+        "border": [{ "show": false }],
+        "background": [{ "show": false }]
+      }
+    }
+  }
+}
