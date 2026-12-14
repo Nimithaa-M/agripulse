@@ -2,7 +2,7 @@
 
 Daily wholesale prices for 8 vegetables and fruits across Kerala and Tamil Nadu, cleaned in Python, stored in a MySQL star schema, and reported in Power BI. It measures price gaps between the two states, which are the starting point for arbitrage analysis, and tests a 7-day-ahead forecast against a simple baseline.
 
-Built by <Nimitha M>.
+Built by Nimitha M
 
 ## What the data covers
 
