@@ -2,11 +2,11 @@
 
 Daily wholesale prices for 8 vegetables and fruits across Kerala and Tamil Nadu, cleaned in Python, stored in a MySQL star schema, and reported in Power BI. It measures price gaps between the two states, which are the starting point for arbitrage analysis, and tests a 7-day-ahead forecast against a simple baseline.
 
-Built by <your name>.
+Built by <Nimitha M>.
 
 ## What the data covers
 
-- Source: Agmarknet daily mandi prices via the data.gov.in API.
+- Source: Agmarknet daily wholesale market prices via the data.gov.in API.
 - Commodities: Banana, Tomato, Onion, Potato, Tapioca, Ginger (Green), Brinjal, Bhindi (Ladies Finger).
 - Kerala: 1,505,735 cleaned rows, 1 Jan 2016 to 22 May 2026, across 303 markets. The API has no Kerala data after that date.
 - Tamil Nadu: 774,669 cleaned rows, 1 Jan 2025 to 11 Dec 2026.
